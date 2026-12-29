@@ -61,7 +61,7 @@ final class MstudioContaoRedaktionBundle extends AbstractBundle
                         ->end()
                         ->arrayNode('ignore_users')
                             ->scalarPrototype()->end()
-                            ->defaultValue(['mschnagl', 'm.engl'])
+                            ->defaultValue(['mschnagl', 'm.engl', 'englm'])
                             ->info('Backend-Benutzernamen, deren eigene Bearbeitungen keine Mail auslösen.')
                         ->end()
                     ->end()

@@ -32,7 +32,7 @@ final class NewsNotificationListener
         private readonly string $recipient = '',
         private readonly string $sender = '',
         private readonly bool $requireTeaser = true,
-        private readonly array $ignoreUsers = ['mschnagl', 'm.engl'],
+        private readonly array $ignoreUsers = ['mschnagl', 'm.engl', 'englm'],
     ) {
     }
 
