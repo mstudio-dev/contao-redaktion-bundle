@@ -1,0 +1,44 @@
+{#
+    DSGVO-konformes YouTube-Inhaltselement (Contao 5.6+ & 6.x)
+    Lädt YouTube-Iframes erst nach aktiver Zustimmung (HTML5 <template> ist inert).
+    Konfiguration über config/config.yaml -> mstudio_contao_redaktion.youtube_consent
+#}
+{% extends '@Contao/content_element/youtube.html.twig' %}
+
+{% block content %}
+    {% set consent_aktiv = mstudio_redaktion.youtube_consent|default(true) %}
+    {% if as_editor_view or not consent_aktiv %}
+        {{ parent() }}
+    {% else %}
+        {% set datenschutz_url = privacy_url|default(mstudio_redaktion.youtube_privacy_url|default('/datenschutz')) %}
+
+        {% add 'ms_yt_consent_css' to stylesheets %}
+            <link rel="stylesheet" href="{{ asset('bundles/mstudiocontaoredaktion/css/youtube-consent.css') }}">
+        {% endadd %}
+
+        {% add 'ms_yt_consent_js' to body %}
+            <script src="{{ asset('bundles/mstudiocontaoredaktion/js/youtube-consent.js') }}" defer></script>
+        {% endadd %}
+
+        <div class="yt-consent" data-privacy-url="{{ datenschutz_url }}">
+            <template class="yt-iframe">
+                {{- parent() -}}
+            </template>
+
+            <div class="yt-consent__overlay">
+                <div class="yt-consent__box">
+                    <p class="yt-consent__text">
+                        Dieses Video wird von YouTube bereitgestellt. Beim Abspielen
+                        werden Daten an Google übertragen.
+                    </p>
+                    <button class="yt-consent__btn" type="button">
+                        ▶ Video laden &amp; Cookies akzeptieren
+                    </button>
+                    <a class="yt-consent__privacy" href="{{ datenschutz_url }}">
+                        Datenschutzerklärung
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Mstudio\ContaoRedaktion\:
+    resource: ../src/
+    exclude:
+      - ../src/ContaoManager/
+      - ../src/MstudioContaoRedaktionBundle.php
+      - ../src/Text/
+
+  Mstudio\ContaoRedaktion\EventListener\BackendFavoritesListener:
+    arguments:
+      $enabled: '%mstudio_contao_redaktion.dashboard_tiles%'
+
+  Mstudio\ContaoRedaktion\EventListener\LeerzeichenListener:
+    arguments:
+      $enabled: '%mstudio_contao_redaktion.clean_whitespace%'
+      $showHint: '%mstudio_contao_redaktion.whitespace_hint%'
+      $includeGuideNote: '%mstudio_contao_redaktion.whitespace_guide_note%'
