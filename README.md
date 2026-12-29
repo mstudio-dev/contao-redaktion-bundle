@@ -16,7 +16,7 @@ Gebündeltes Redaktions-Kit für **Contao 5.7 LTS und Contao 6.x** (`^5.6 || ^6.
 4. **News-Benachrichtigung zum Korrekturlesen** (`NewsNotificationListener`)
    - Standardmäßig **aus** (`enabled: false`), pro Kunde in wenigen Zeilen aktivierbar.
    - Schickt bei News-Speicherungen durch Kunden-Redakteure eine E-Mail mit Domain im Betreff, Status (veröffentlicht/Entwurf) und **Direktlinks ins Backend** (Inhaltselemente + Teaser).
-   - Eigene Korrekturen (`ignore_users`, Standard `mschnagl`, `m.engl`, `englm`) lösen keine Mail aus.
+   - Eigene Korrekturen (`ignore_users`, z. B. eigene Admin-Konten) lösen keine Mail aus.
 
 ## Installation
 
@@ -51,12 +51,12 @@ mstudio_contao_redaktion:
 
   news_notification:
     enabled: false                # pro Kunde auf true setzen
-    recipient: 'mail@mstudio.de'  # mehrere kommagetrennt möglich
+    recipient: 'redaktion@example.org'  # mehrere kommagetrennt möglich
     sender: ''                    # leer = no-reply@<domain>
     require_teaser: true
-    ignore_users: ['mschnagl', 'm.engl', 'englm']
+    ignore_users: []  # z. B. ['admin']
 ```
 
 ## Lizenz
 
-MIT – © Markus Schnagl, [mstudio.de](https://mstudio.de)
+MIT – [mstudio.de](https://mstudio.de)
