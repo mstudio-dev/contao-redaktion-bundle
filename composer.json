@@ -1,6 +1,6 @@
 {
   "name": "mstudio/contao-redaktion-bundle",
-  "description": "MSTUDiO Redaktions-Kit für Contao 5.7 & 6.x: Backend-Favoriten-Kacheln, automatische Textbereinigung und DSGVO-YouTube-Overlay",
+  "description": "MSTUDiO Redaktions-Kit für Contao 5.7 & 6.x: Backend-Favoriten-Kacheln, automatische Textbereinigung, DSGVO-YouTube-Overlay und News-Benachrichtigung",
   "type": "contao-bundle",
   "license": "MIT",
   "authors": [
@@ -19,9 +19,13 @@
     "contao/core-bundle": "^5.6 || ^6.0",
     "contao/manager-plugin": "^2.0",
     "doctrine/dbal": "^3.6 || ^4.0",
+    "psr/log": "^2.0 || ^3.0",
     "symfony/config": "^6.4 || ^7.0 || ^8.0",
     "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+    "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
     "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+    "symfony/mailer": "^6.4 || ^7.0 || ^8.0",
+    "symfony/mime": "^6.4 || ^7.0 || ^8.0",
     "symfony/security-bundle": "^6.4 || ^7.0 || ^8.0"
   },
   "autoload": {

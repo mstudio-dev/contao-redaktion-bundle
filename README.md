@@ -1,6 +1,6 @@
 # MSTUDiO Contao Redaktion Bundle
 
-Gebündeltes Redaktions-Kit für **Contao 5.7 LTS und Contao 6.x** (`^5.6 || ^6.0`) – ersetzt die einzelnen Kleinst-Repos `contao-dashboard`, `contao-youtube-compliant` und die kopierten `Leerzeichen`-Vorlagen durch **ein** zentral wartbares Paket.
+Gebündeltes Redaktions-Kit für **Contao 5.7 LTS und Contao 6.x** (`^5.6 || ^6.0`) – ersetzt die einzelnen Kleinst-Repos `contao-dashboard`, `contao-youtube-compliant`, `contao-news-notification` und die kopierten `Leerzeichen`-Vorlagen durch **ein** zentral wartbares Paket.
 
 ## Enthaltene Bausteine
 
@@ -13,6 +13,10 @@ Gebündeltes Redaktions-Kit für **Contao 5.7 LTS und Contao 6.x** (`^5.6 || ^6.
 3. **DSGVO-YouTube-Overlay** (`contao/templates/content_element/youtube.html.twig`)
    - Blockiert YouTube-Iframes über das inerte HTML5-`<template>`-Element bis zur aktiven Zustimmung (ohne Cookies vor Klick, CSP-freundlich, Widerruf per `[data-yt-revoke]`).
    - Assets werden direkt über das Bundle ausgeliefert (`bundles/mstudiocontaoredaktion/...`) – kein manuelles Kopieren mehr nötig.
+4. **News-Benachrichtigung zum Korrekturlesen** (`NewsNotificationListener`)
+   - Standardmäßig **aus** (`enabled: false`), pro Kunde in wenigen Zeilen aktivierbar.
+   - Schickt bei News-Speicherungen durch Kunden-Redakteure eine E-Mail mit Domain im Betreff, Status (veröffentlicht/Entwurf) und **Direktlinks ins Backend** (Inhaltselemente + Teaser).
+   - Eigene Korrekturen (`ignore_users`, Standard `mschnagl`, `m.engl`) lösen keine Mail aus.
 
 ## Installation
 
@@ -34,7 +38,7 @@ php vendor/bin/contao-console cache:clear
 
 ## Konfiguration
 
-Alle Bausteine sind standardmäßig aktiv und lassen sich in `config/config.yaml` einzeln steuern:
+Alle Bausteine lassen sich in `config/config.yaml` einzeln steuern:
 
 ```yaml
 mstudio_contao_redaktion:
@@ -44,6 +48,13 @@ mstudio_contao_redaktion:
   whitespace_guide_note: true     # Verweis auf Redaktionsanleitung im Hinweis
   youtube_consent: true           # DSGVO-YouTube-Overlay
   youtube_privacy_url: '/datenschutz'
+
+  news_notification:
+    enabled: false                # pro Kunde auf true setzen
+    recipient: 'mail@mstudio.de'  # mehrere kommagetrennt möglich
+    sender: ''                    # leer = no-reply@<domain>
+    require_teaser: true
+    ignore_users: ['mschnagl', 'm.engl']
 ```
 
 ## Lizenz

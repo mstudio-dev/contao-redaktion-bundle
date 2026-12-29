@@ -40,6 +40,32 @@ final class MstudioContaoRedaktionBundle extends AbstractBundle
                     ->cannotBeEmpty()
                     ->info('Standard-Link zur Datenschutzerklärung im YouTube-Overlay.')
                 ->end()
+                ->arrayNode('news_notification')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->booleanNode('enabled')
+                            ->defaultFalse()
+                            ->info('Sendet eine E-Mail, sobald ein News-Beitrag im Backend gespeichert wird.')
+                        ->end()
+                        ->scalarNode('recipient')
+                            ->defaultValue('')
+                            ->info('Empfänger-E-Mail (mehrere kommagetrennt möglich).')
+                        ->end()
+                        ->scalarNode('sender')
+                            ->defaultValue('')
+                            ->info('Absender-E-Mail (leer = no-reply@<domain>).')
+                        ->end()
+                        ->booleanNode('require_teaser')
+                            ->defaultTrue()
+                            ->info('Nur benachrichtigen, wenn der Teaser nicht leer ist.')
+                        ->end()
+                        ->arrayNode('ignore_users')
+                            ->scalarPrototype()->end()
+                            ->defaultValue(['mschnagl', 'm.engl'])
+                            ->info('Backend-Benutzernamen, deren eigene Bearbeitungen keine Mail auslösen.')
+                        ->end()
+                    ->end()
+                ->end()
             ->end();
     }
 
@@ -72,11 +98,18 @@ final class MstudioContaoRedaktionBundle extends AbstractBundle
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        $nn = $config['news_notification'];
+
         $container->parameters()
             ->set('mstudio_contao_redaktion.dashboard_tiles', $config['dashboard_tiles'])
             ->set('mstudio_contao_redaktion.clean_whitespace', $config['clean_whitespace'])
             ->set('mstudio_contao_redaktion.whitespace_hint', $config['whitespace_hint'])
-            ->set('mstudio_contao_redaktion.whitespace_guide_note', $config['whitespace_guide_note']);
+            ->set('mstudio_contao_redaktion.whitespace_guide_note', $config['whitespace_guide_note'])
+            ->set('mstudio_contao_redaktion.news_notification.enabled', $nn['enabled'])
+            ->set('mstudio_contao_redaktion.news_notification.recipient', $nn['recipient'])
+            ->set('mstudio_contao_redaktion.news_notification.sender', $nn['sender'])
+            ->set('mstudio_contao_redaktion.news_notification.require_teaser', $nn['require_teaser'])
+            ->set('mstudio_contao_redaktion.news_notification.ignore_users', $nn['ignore_users']);
 
         $container->import('../config/services.yaml');
     }
